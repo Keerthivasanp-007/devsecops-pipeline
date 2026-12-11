@@ -9,12 +9,18 @@ ENV PYTHONDONTWRITEBYTECODE=1
 # Turns off buffering for easier container logging
 ENV PYTHONUNBUFFERED=1
 
-# Patch the base image setuptools vulnerability (CVE-2025-47273)
-RUN python -m pip install --upgrade "setuptools>=78.1.1"
+# 1. Patch the OS-level setuptools vulnerability (CVE-2025-47273)
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends python3-setuptools && \
+    rm -rf /var/lib/apt/lists/*
+
+# 2. Patch the Python-level setuptools (just in case)
+RUN pip install --no-cache-dir --upgrade "setuptools>=78.1.1"
 
 # Install pip requirements
 COPY requirements.txt .
-RUN python -m pip install -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
 
 WORKDIR /app
 COPY . /app
