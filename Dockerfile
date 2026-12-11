@@ -9,18 +9,12 @@ ENV PYTHONDONTWRITEBYTECODE=1
 # Turns off buffering for easier container logging
 ENV PYTHONUNBUFFERED=1
 
-# 1. Install system dependencies (if any) and UPGRADE/REMOVE system setuptools
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends python3-setuptools && \
-    rm -rf /usr/lib/python3/dist-packages/setuptools* /usr/lib/python3/dist-packages/pkg_resources* && \
-    rm -rf /var/lib/apt/lists/*
-
-# 2. Patch the Python-level setuptools (just in case)
-RUN pip install --no-cache-dir --upgrade "setuptools>=78.1.1"
-
 # Install pip requirements
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --upgrade "setuptools>=78.1.1"
+RUN find / -name "setuptools-70.3.0.dist-info" -type d -exec rm -rf {} + || true
+
 
 
 WORKDIR /app
