@@ -1,0 +1,34 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+@theme inline {
+  --font-serif: var(--font-gloock), Georgia, serif;
+  --font-sans: var(--font-epilogue), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+html,
+body {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5 3l14 9-6.5 1.5L9 20 5 3z' fill='%23000000' stroke='%23ffffff' stroke-width='1.75' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto;
+}
+
+button,
+a,
+[role="button"] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5 3l14 9-6.5 1.5L9 20 5 3z' fill='%23000000' stroke='%23ffffff' stroke-width='1.75' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, pointer;
+}
